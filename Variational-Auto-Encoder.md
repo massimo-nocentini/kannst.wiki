@@ -61,6 +61,11 @@ test_MNISTDataset_TrainAndSave
 
 Moreover, generation of 100 new samples can be done with
 ```smalltalk
+| out t n_gen f_out_flag generated |
+f_out_flag := Libkann constants at: #KANN_F_OUT.
+kann_t set_batch_size: 1.
+out := kann_t find_node: f_out_flag label: 0.
+t := kann_t find_node: 0 label: 1.
 generated := (1 to: n_gen)
 	collect: [ :j | 
 		| handle |
