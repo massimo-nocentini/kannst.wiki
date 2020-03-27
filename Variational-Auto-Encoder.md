@@ -41,7 +41,25 @@ network: z
 		ext_flag: (Libkann constants at: #KANN_F_COST) update: true asBit;
 		yourself
 ```
-and generation of 100 new samples can be done with
+and trained with
+```smalltalk
+test_MNISTDataset_TrainAndSave
+	self
+		onMNISTDataset_build: [ :x :y | self network: x ]
+		train: [ :kann_t :x :y | 
+			kann_t
+				trainFNN1: 0.01
+				miniSize: 64
+				maxEpoch: 200
+				maxDropStreak: 10
+				fracVal: 0.1
+				n: x n_row
+				x: x x
+				y: y x ]
+		save: self aeModelPath fullName
+```
+
+Moreover, generation of 100 new samples can be done with
 ```smalltalk
 generated := (1 to: n_gen)
 	collect: [ :j | 
