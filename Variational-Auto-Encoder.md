@@ -43,15 +43,14 @@ network: z
 ```
 and generation of 100 new samples can be done with
 ```smalltalk
-n_gen := 100.
-			generated := (1 to: n_gen)
-				collect: [ :j | 
-					| handle |
-					t
-						eval_state: false asBit;
-						x_drand_normal.
-					handle := kann_t fevalWithFlag: f_out_flag withLabel: 0.
-					handle asArrayOf: #float size: out dimensions ].
+generated := (1 to: n_gen)
+	collect: [ :j | 
+		| handle |
+		t
+			eval_state: false asBit;
+			x_drand_normal.
+		handle := kann_t fevalWithFlag: f_out_flag withLabel: 0.
+		handle asArrayOf: #float size: out dimensions ].
 ```
 
 The evaluation of
