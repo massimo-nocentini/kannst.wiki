@@ -1,3 +1,5 @@
+# Variational Auto Encoders
+
 Described in the section https://en.wikipedia.org/wiki/Autoencoder#Variational_autoencoder_(VAE).
 
 The network topology is built in the message
