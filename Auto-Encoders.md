@@ -41,7 +41,9 @@ test_MNISTDataset_TrainAndSave
 		save: self aeModelPath fullName
 ```
 
-Auto Encoders allow us to encode the original 1-digit
+## 1-digit
+
+Original:
 ```
                             
                             
@@ -72,7 +74,7 @@ Auto Encoders allow us to encode the original 1-digit
                             
                             
 ```
-with
+Encoded:
 ```
                             
                             
@@ -104,7 +106,8 @@ with
                             
 
 ```
-or the original 6-digit
+## 6-digit
+Original:
 ```
                             
                             
@@ -135,7 +138,7 @@ or the original 6-digit
                             
                             
 ```
-with
+Encoded:
 ```
                             
                             
@@ -166,7 +169,8 @@ with
                             
                             
 ```
-or the original 4-digit
+# 4-digit
+Original:
 ```
                             
                             
@@ -197,7 +201,7 @@ or the original 4-digit
                             
                             
 ```
-with
+Encoded:
 ```
                             
                             
@@ -228,7 +232,8 @@ with
                             
                             
 ```
-or the original 0-digit
+## 0-digit
+Original:
 ```
                             
                             
@@ -259,7 +264,7 @@ or the original 0-digit
                             
                             
 ```
-with
+Encoded:
 ```
                             
                             
