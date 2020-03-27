@@ -15,4 +15,5 @@ In the meanwhile, it allows us to learn and practice with Pharo's [uFFI](https:/
 
 We would like to thank
 -  [@attractivechaos](https://github.com/attractivechaos) for the nice work that gives us the opportunity to learn and to port this beautiful piece of code to the Smalltalk community.
-- [@maggesi](https://github.com/maggesi) and [@abmancini](https://github.com/abmancini) for the kind support and friendship.
+- Richard Uttner and [Schmidt](http://neu.bauing-schmidt.de/) for the king support and help.
+- [@maggesi](https://github.com/maggesi) and [@abmancini](https://github.com/abmancini) for discussions and friendship.
