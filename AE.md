@@ -1,3 +1,5 @@
+# Auto Encoders
+
 Described in the section https://en.wikipedia.org/wiki/Autoencoder.
 
 The network topology is built in the message
