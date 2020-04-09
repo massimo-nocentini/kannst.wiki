@@ -14,10 +14,18 @@ typedef struct {
 } kann_t;
 ```
 
-and coded in Smalltalk as
+and coded in Smalltalk with the `FFIStructure` subclass
+```smalltalk
+FFIStructure subclass: #KANN_t
+	instanceVariableNames: ''
+	classVariableNames: 'OFFSET_C OFFSET_G OFFSET_MT OFFSET_N OFFSET_V OFFSET_X'
+	package: 'KANN-uFFI'
+```
+
+On its class side we introduce
 
 ```smalltalk
-KANN_t>>fieldsDesc 
+KANN_t class>>fieldsDesc 
 ^ #(
 	int n;            
 	void *v;   
@@ -27,15 +35,19 @@ KANN_t>>fieldsDesc
 	void *mt;  
 )
 ```
-
-where
-
-```smalltalk
-FFIStructure subclass: #KANN_t
-	instanceVariableNames: ''
-	classVariableNames: 'OFFSET_C OFFSET_G OFFSET_MT OFFSET_N OFFSET_V OFFSET_X'
-	package: 'KANN-uFFI'
-```
+>__Observation 1__<br>
+>Even though `x`, `g` and `c` are pointers to float, in the Smalltalk definition we have to use `void *` as >their types otherwise the uFFI framework yields just a single `float` when we send the corresponding messages >`KANN_t>>#x`, `KANN_t>>#g` and `KANN_t>>#c`, respectively. That arises from the need to bind the C function
+>```c
+>const float *kann_apply1(kann_t *a, float *x);
+>```
+>with
+>```smalltalk
+>KANN_t>>apply1: x
+>	^ self
+>		ffiCall: #(void * kann_apply1 #(KANN_t * self , void * x))
+>		library: Libkann
+>```
+>that would produce the FFI error with message `Could not coerce arguments` otherwise.
 
 ### `kad_node_t`
 
