@@ -67,7 +67,7 @@ KANN_t class>>fieldsDesc
 >		ffiCall: #(void * kann_accessor_v #(KANN_t * self))
 >		library: Libkann
 >```
-> On the other hand, the field `int n;` seems to be handled correctly by the corresponding auto-generated field; by the way, both the structures `kann_t` and `kad_node_t` declare scalar fields at the beginning and don't mix them with pointer fields, so we cannot test if the behavior is still correct for those cases too.
+> On the other hand, the field `int n;` seems to be handled correctly by the corresponding auto-generated field; by the way, the structure `kann_t` declare scalar fields at the beginning and don't mix them with pointer fields, we will compare that arrangement against the structure `kad_node_t` that mixes them.
 
 According to the previous observation, we provide the auxiliary message
 ```smalltalk
@@ -145,33 +145,34 @@ typedef struct kad_node_t {
 } kad_node_t, *kad_node_p;
 ```
 
-and coded in Smalltalk as
-
-```smalltalk
-KAD_node_t>>fieldsDesc 
-^ #(
-	uint8     			n_d;            
-	uint8     			flag;       
-	uint16    			op;         
-	int     				n_child;    
-	int     				tmp;        
-	int     				ptr_size;   
-	void      			*d;
-	int     				ext_label;     
-	uint   				ext_flag;      
-	void      			*x;             
-	void      			*g;             
-	void       			*ptr;           
-	void       			*gtmp;       
-	void 					*child; 
-	void					*pre;   
-)
-```
-where
-
+and coded in Smalltalk with the `FFIStructure` subclass
 ```smalltalk
 FFIStructure subclass: #KAD_node_t
 	instanceVariableNames: ''
 	classVariableNames: 'OFFSET_CHILD OFFSET_D OFFSET_EXT_FLAG OFFSET_EXT_LABEL OFFSET_FLAG OFFSET_G OFFSET_GTMP OFFSET_N_CHILD OFFSET_N_D OFFSET_OP OFFSET_PRE OFFSET_PTR OFFSET_PTR_SIZE OFFSET_TMP OFFSET_X'
 	package: 'KANN-uFFI'
 ```
+
+On its class side we introduce
+```smalltalk
+KAD_node_t>>fieldsDesc 
+^ #(
+	uint8     n_d;            
+	uint8     flag;       
+	uint16    op;         
+	int       n_child;    
+	int       tmp;        
+	int       ptr_size;   
+	void     *d;
+	int       ext_label;     
+	uint   	  ext_flag;      
+	void     *x;             
+	void     *g;             
+	void     *ptr;           
+	void     *gtmp;       
+	void 	 *child; 
+	void	 *pre;   
+)
+```
+
+
