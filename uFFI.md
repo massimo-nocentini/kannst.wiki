@@ -183,7 +183,7 @@ KAD_node_t>children
 		size: self accessor_n_child.
 	^ children collect: [ :h | self class fromHandle: h ]
 ```
-needs the two bindings:
+to work correctly needs the two bindings:
 ```smalltalk
 KAD_node_t>accessor_child
 	"operands/child nodes"
@@ -204,4 +204,4 @@ of the C functions
 int32_t   kad_accessor_n_child(kad_node_t *a);
 kad_node_t **kad_accessor_child(kad_node_t *a);
 ```
-respectively, to be correct.
+respectively.
