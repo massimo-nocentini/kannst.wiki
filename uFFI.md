@@ -1,6 +1,8 @@
 # Pharo's uFFI
 This page collects our experience about the bindings toward the [C `kann` library](https://github.com/massimo-nocentini/kann) and Pharo via its [uFFI](https://github.com/pharo-project/pharo/tree/Pharo9.0/src/UnifiedFFI) framework. It should be read as an unordered sequence of attempts that taken as a whole allows us to use that nice library within a Smalltalk image, that's it.
 
+We record our observations in quote blocks and they are tested against [Pharo 8](https://github.com/pharo-project/pharo/tree/Pharo8.0).
+
 ## Fundamental structures
 
 ### `kann_t` 
