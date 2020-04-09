@@ -35,8 +35,7 @@ KANN_t class>>fieldsDesc
 	void *mt;  
 )
 ```
->__Observation 1__<br>
->Even though `x`, `g` and `c` are pointers to float, in the Smalltalk definition we have to use `void *` as >their types otherwise the uFFI framework yields just a single `float` when we send the corresponding messages >`KANN_t>>#x`, `KANN_t>>#g` and `KANN_t>>#c`, respectively. That arises from the need to bind the C function
+>__Observation 1.__ Even though `x`, `g` and `c` are pointers to float, in the Smalltalk definition we have to use `void *` as their types otherwise the uFFI framework yields just a single `float` when we send the corresponding messages `KANN_t>>#x`, `KANN_t>>#g` and `KANN_t>>#c`, respectively. That arises from the need to bind the C function
 >```c
 >const float *kann_apply1(kann_t *a, float *x);
 >```
@@ -48,6 +47,76 @@ KANN_t class>>fieldsDesc
 >		library: Libkann
 >```
 >that would produce the FFI error with message `Could not coerce arguments` otherwise.
+
+> __Observation 2.__ On one hand, the management of double pointers, such as `kad_node_t **v`, might be fix because the addresses are returned by sending the auto-generated message
+>```smalltalk
+>KANN_t>v
+>	"This method was automatically generated"
+>	^ExternalData fromHandle: (handle pointerAt: OFFSET_V) type: ExternalType void asPointerType
+>```
+>are different from those returned by binding the accessor function
+>```c
+>kad_node_t  **kann_accessor_v(const kann_t *a);
+>```
+>with
+>```smalltalk
+>KANN_t>accessor_v
+>	^ self
+>		ffiCall: #(void * kann_accessor_v #(KANN_t * self))
+>		library: Libkann
+>```
+> On the other hand, the field `int n;` seems to be handled correctly by the corresponding auto-generated field; by the way, both the structures `kann_t` and `kad_node_t` declare scalar fields at the beginning and don't mix them with pointer fields, so we cannot test if the behavior is still correct for those cases too.
+
+According to the previous observation, we provide the auxiliary message
+```smalltalk
+KANN_t>nodes
+	| nodes |
+	"First build the array of pointers to KAD_node_t structures."
+	nodes := self accessor_v
+		asArrayOf: #'KAD_node_t *'
+		size: self accessor_n.
+
+	"Then promote them as first class Smalltalk object"
+	^ nodes
+		collect: [ :externalAddress | KAD_node_t fromHandle: externalAddress ]
+```
+that builds a collection of `KAD_node_t` first class objects, where
+```smalltalk
+ExternalData>asArrayOf: aType size: size
+	^ self getHandle asArrayOf: aType size: size
+
+ExternalAddress>asArrayOf: aType size: size
+	^ self readArrayOf: aType until: [ :a :j | j > size ]
+```
+With it we record __Observation 2.__ in the following test case
+```smalltalk
+testKANN_t_structureFieldAccessors
+	Libkann
+		loadFromFileNamed: (self modelsPath / 'mlp.kan') fullName
+		with: [ :kann_t | 
+			| uFFInodes |
+			"First of all, the number of nodes in the computational graph should be preserved."
+			self assert: kann_t n equals: kann_t accessor_n.
+
+			"By uFFI, the construction is similar to the one coded in `kann_t nodes`
+			except that here we use `kann_t v` and `kann_t n` instead of the corresponding
+			`kann_t accessor_v` and `kann_t accessor_n`."
+			uFFInodes := (kann_t v asArrayOf: #'KAD_node_t *' size: kann_t n)
+				collect: [ :externalAddress | KAD_node_t fromHandle: externalAddress ].
+
+			"Even if the number of children equals in those two collections"
+			self
+				assert: (kann_t nodes collect: [ :node | node accessor_n_child ])
+				equals: (uFFInodes collect: [ :node | node n_child ]).
+
+			"The double pointers kad_node_t->child are different."
+			self
+				deny: (kann_t nodes collect: [ :node | node accessor_child getHandle ])
+				equals: (uFFInodes collect: [ :node | node child getHandle ]).
+
+			"Hard debug"
+			self halt ]
+```
 
 ### `kad_node_t`
 
