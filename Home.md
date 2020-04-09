@@ -6,10 +6,12 @@ In the meanwhile, it allows us to learn and practice with Pharo's [uFFI](https:/
 ## TOC
 
 - [MNIST Dataset](https://github.com/massimo-nocentini/kannst/wiki/MNIST-Dataset)
-- [Multi Layer Perceptrons](https://github.com/massimo-nocentini/kannst/wiki/MLP)
-- [Auto Encoders](https://github.com/massimo-nocentini/kannst/wiki/AE)
-- [Variational Auto Encoders](https://github.com/massimo-nocentini/kannst/wiki/VAE)
-- [Convolutional Neural Networks](https://github.com/massimo-nocentini/kannst/wiki/CNN)
+- Neural Networks
+  - [Multi Layer Perceptrons](https://github.com/massimo-nocentini/kannst/wiki/MLP)
+  - [Auto Encoders](https://github.com/massimo-nocentini/kannst/wiki/AE)
+  - [Variational Auto Encoders](https://github.com/massimo-nocentini/kannst/wiki/VAE)
+  - [Convolutional Neural Networks](https://github.com/massimo-nocentini/kannst/wiki/CNN)
+- [Pharo's uFFI framework](https://github.com/massimo-nocentini/kannst/wiki/uFFI)
 
 ## Acknowledgements 
 
