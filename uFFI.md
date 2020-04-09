@@ -174,5 +174,34 @@ KAD_node_t>>fieldsDesc
 	void	 *pre;   
 )
 ```
+This structure declares "recursive"  double pointer `kad_node_t **child;` that we translate with the simpler `	void *child;`; in fact, we are interested in maintaining the pointer to thinking of it as an `Array` and not as just one `KAD_node_t` object. The same issue as pointed out in __Observation 2__ presents again here, in fact the auxiliary message
+```smalltalk
+KAD_node_t>children
+	| children |
+	children := self accessor_child
+		asArrayOf: #'KAD_node_t *'
+		size: self accessor_n_child.
+	^ children collect: [ :h | self class fromHandle: h ]
+```
+needs the two bindings:
+```smalltalk
+KAD_node_t>accessor_child
+	"operands/child nodes"
 
+	^ self
+		ffiCall: #(void * kad_accessor_child #(KAD_node_t * self))
+		library: Libkautodiff
 
+KAD_node_t>accessor_n_child
+	"number of operands/child nodes"
+
+	^ self
+		ffiCall: #(int32 kad_accessor_n_child #(KAD_node_t * self))
+		library: Libkautodiff
+```
+of the C functions
+```c
+int32_t   kad_accessor_n_child(kad_node_t *a);
+kad_node_t **kad_accessor_child(kad_node_t *a);
+```
+respectively, to be correct.
