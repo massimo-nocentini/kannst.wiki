@@ -48,7 +48,7 @@ KANN_t class>>fieldsDesc
 >		ffiCall: #(void * kann_apply1 #(KANN_t * self , void * x))
 >		library: Libkann
 >```
->that would produce the FFI error with message `Could not coerce arguments` otherwise.
+>that would produce a floating point error dumped in the stdout otherwise.
 
 > __Observation 2.__ On one hand, the management of double pointers, such as `kad_node_t **v`, might be fix because the addresses are returned by sending the auto-generated message
 >```smalltalk
@@ -174,7 +174,7 @@ KAD_node_t>>fieldsDesc
 	void	 *pre;   
 )
 ```
-This structure declares "recursive"  double pointer `kad_node_t **child;` that we translate with the simpler `	void *child;`; in fact, we are interested in maintaining the pointer to thinking of it as an `Array` and not as just one `KAD_node_t` object. The same issue as pointed out in __Observation 2__ presents again here, in fact the auxiliary message
+This structure declares a "recursive"  double pointer `kad_node_t **child;` that we translate with the simpler `	void *child;`; in fact, we are interested in maintaining the pointer to thinking of it as an `Array` and not as just one `KAD_node_t` object. The same issue as pointed out in __Observation 2__ presents again here, in fact the auxiliary message
 ```smalltalk
 KAD_node_t>children
 	| children |
