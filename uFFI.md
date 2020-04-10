@@ -3,7 +3,7 @@ This page collects our experience about the bindings toward the [C `kann` librar
 
 We record our observations in quote blocks and they are tested running [Pharo 8.0](https://github.com/pharo-project/pharo/tree/Pharo8.0).
 
-The target C library provides functions that manipulate two structures, `kann_t` and `kad_node_t` respectively, that we are going to describe.
+The target C library provides functions that manipulate two structures, `kann_t` and `kad_node_t` respectively, that we are going to describe. Finally, we show how arrays allocated externally in the C heap can be used successful to call-out a function for step-wise training.
 
 ## The `kann_t` structure
 The original [`kann_t` C structure](https://github.com/massimo-nocentini/kann/blob/master/kann.h#L48) is defined as 
