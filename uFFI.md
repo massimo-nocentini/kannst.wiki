@@ -201,7 +201,7 @@ KAD_node_t>accessor_n_child
 ```
 of the C functions
 ```c
-int32_t   kad_accessor_n_child(kad_node_t *a);
 kad_node_t **kad_accessor_child(kad_node_t *a);
+int32_t   kad_accessor_n_child(kad_node_t *a);
 ```
 respectively.
