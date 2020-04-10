@@ -90,7 +90,7 @@ ExternalData>asArrayOf: aType size: size
 ExternalAddress>asArrayOf: aType size: size
 	^ self readArrayOf: aType until: [ :a :j | j > size ]
 ```
-With it we record __Observation 2.__ in the following test case
+With such message we can record __Observation 2__ in the following test case
 ```smalltalk
 testKANN_t_structureFieldAccessors
 	Libkann
