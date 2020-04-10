@@ -3,9 +3,9 @@ This page collects our experience about the bindings toward the [C `kann` librar
 
 We record our observations in quote blocks and they are tested running [Pharo 8.0](https://github.com/pharo-project/pharo/tree/Pharo8.0).
 
-## Fundamental structures
+The target C library provides functions that manipulate two structures, `kann_t` and `kad_node_t` respectively, that we are going to describe.
 
-### `kann_t` 
+## The `kann_t` structure
 The original [`kann_t` C structure](https://github.com/massimo-nocentini/kann/blob/master/kann.h#L48) is defined as 
 ```c
 typedef struct {
@@ -120,7 +120,7 @@ testKANN_t_structureFieldAccessors
 			self halt ]
 ```
 
-### `kad_node_t`
+## The `kad_node_t` structure
 
 The original [`kad_node_t` C structure](https://github.com/massimo-nocentini/kann/blob/master/kautodiff.h#L67) is defined as 
 
