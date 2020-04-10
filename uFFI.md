@@ -294,3 +294,44 @@ train: kann_t data: bit_data_t lr: lr mini_size: mini_size max_epoch: max_epoch 
 								{epoch.
 								(cost / tot)}) ] ]
 ```
+>__Observation 3.__ The externally allocated arrays in the C heap are correctly managed and we reference them correctly sending the selector `#getHandle` as in the following message
+>```smalltalk
+>unroll: kann_t data: bit_data_t mini_size: mini_size n_threads: n_threads x: x y: y
+>	^ (kann_t unroll: bit_data_t ulen)
+>		set_batch_size: mini_size;
+>		mt: n_threads maxBatchSize: mini_size;
+>		feed_bind: (Libkann constants at: #KANN_F_IN)
+>			label: 0
+>			arrays: x getHandle;
+>		feed_bind: (Libkann constants at: #KANN_F_TRUTH)
+>			label: 0
+>			arrays: y getHandle;
+>		switchToTraining;
+>		yourself
+```
+>that couple the unrolled recurrent network `(kann_t unroll: bit_data_t ulen)` to both arrays `x` and `y`  because of the message send `#feed_bind:label:arrays:`. We are now free to manipulate those arrays independently as in the message
+>```smalltalk
+>index: j data: bit_data_t mini_size: mini_size shuffle: shuf x: x y: y
+>	0 to: bit_data_t ulen - 1 do: [ :k | 
+>		0 to: mini_size - 1 do: [ :b | 
+>			| s array |
+>			s := shuf at: j + b + 1.
+>			array := FFIArray
+>				fromHandle: (x at: k + 1) getHandle
+>				type: #float
+>				size: mini_size * bit_data_t n_in.
+>			1 to: bit_data_t n_in do: [ :i | 
+>				| aFloat |
+>				aFloat := ((bit_data_t x at: s * bit_data_t n_in + i) >> k & 1)
+>					asFloat.
+>				array at: b * bit_data_t n_in + i put: aFloat ].
+>			(FFIArray
+>				fromHandle: (y at: k + 1) getHandle
+>				type: #float
+>				size: mini_size * 2)
+>				at: b * 2 + 1 put: 0 asFloat;
+>				at: b * 2 + 2 put: 0 asFloat;
+>				at: b * 2 + ((bit_data_t y at: s + 1) >> k & 1) + 1
+>					put: 1 asFloat ] ]
+>```
+>and the unrolled network object still have a valid reference to them in order to perform the training step.
