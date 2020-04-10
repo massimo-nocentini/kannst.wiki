@@ -207,3 +207,90 @@ int32_t   kad_accessor_n_child(kad_node_t *a);
 respectively. That message allows us to visualize a multi-layer perceptron network with 4 hidden layers using a  Roassal view
 ![](https://github.com/massimo-nocentini/kannst/blob/master/images/mlp-4h_layers.png)
 more of them are reported in the [Visualizations](https://github.com/massimo-nocentini/kannst/wiki/Visualizations) page.
+
+## About `FFIArray`
+Despite the library provides the API function
+```c
+int kann_train_fnn1(kann_t *ann, float lr, int mini_size, int max_epoch, 
+                    int max_drop_streak, float frac_val, int n, float **_x, float **_y);
+```
+that takes care of training the network `ann`, given the train set of features `_x` and targets `_y`, for networks that have a more complex topology -- such as recurrent ones -- sometimes it is necessary to perform each training step manually. The library function that allows us to do so is the following
+```c
+void kann_RMSprop(int n, float h0, const float *h, float decay, 
+                  const float *g, float *t, float *r);
+```
+therefore we need to manually allocate arrays in the external C heap using `FFIArray` class message
+```smalltalk
+FFIArray class>>externalNewTypeOf: aTypeName size: elements with: aBlock
+	| array |
+	array := self externalNewType: aTypeName size: elements.
+	^ [ aBlock value: array ]
+		ensure: [ array free ]
+```
+That message is used to allocate the block arguments `r`, `x`, `y` and `shuf` of correct types to code our step-wise training message
+```smalltalk
+train: kann_t data: bit_data_t lr: lr mini_size: mini_size max_epoch: max_epoch n_threads: n_threads
+	| n_var |
+	n_var := kann_t size_var.
+	self
+		train: kann_t
+		data: bit_data_t
+		mini_size: mini_size
+		withArraysDo: [ :r :x :y :shuf | 
+			| ua best_cost |
+			"Some init"
+			best_cost := Float infinity.
+
+			"Unroll the RNN"
+			ua := self
+				unroll: kann_t
+				data: bit_data_t
+				mini_size: mini_size
+				n_threads: n_threads
+				x: x
+				y: y.
+
+			"Loops."
+			1 to: max_epoch do: [ :epoch | 
+				| cost tot |
+				tot := 0.
+				cost := 0 asFloat.
+				0 to: bit_data_t n - mini_size - 1 by: mini_size do: [ :j | 
+					
+					"Update x and y matrices."
+					self
+						index: j
+						data: bit_data_t
+						mini_size: mini_size
+						shuffle: shuf
+						x: x
+						y: y.
+
+					"some increments."
+					cost := (ua cost: 0 grad: 1) * bit_data_t ulen * mini_size + cost.
+					tot := bit_data_t ulen * mini_size + tot.
+
+					"RMS propogation."
+					Libkann
+						RMSprop: n_var
+						lr: lr
+						vlr: ExternalAddress null
+						decay: 0.9
+						gradient: ua g
+						variables: ua x
+						memory: r getHandle ].
+
+				"update the best cost and save the model in case of a new record."
+				cost < best_cost
+					ifTrue: [ best_cost := cost.
+						kann_t saveToFileNamed: self rnnModelPath fullName.
+						Transcript traceCr: 'model saved' ].
+
+				"simple debug, sostitute it with the progress bar."
+				Transcript
+					traceCr:
+						('epoch: {1}; cost: {2}'
+							format:
+								{epoch.
+								(cost / tot)}) ] ]
+```
