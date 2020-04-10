@@ -204,4 +204,5 @@ of the C functions
 kad_node_t **kad_accessor_child(kad_node_t *a);
 int32_t   kad_accessor_n_child(kad_node_t *a);
 ```
-respectively.
+respectively. That message allows us to visualize a multi-layer perceptron network with 4 hidden layers using a  Roassal view
+![](https://github.com/massimo-nocentini/kannst/blob/master/images/mlp-4h_layers.png)
