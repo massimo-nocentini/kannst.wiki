@@ -334,4 +334,4 @@ train: kann_t data: bit_data_t lr: lr mini_size: mini_size max_epoch: max_epoch 
 >				at: b * 2 + ((bit_data_t y at: s + 1) >> k & 1) + 1
 >					put: 1 asFloat ] ]
 >```
->and the unrolled network object still have a valid reference to them in order to perform the training step.
+>and the network object still have a valid reference to them in order to perform the training step.
