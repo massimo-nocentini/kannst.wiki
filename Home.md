@@ -23,7 +23,7 @@ We would like to thank
 
 ### A glimpse of `kannst`
 
-The first example the the original authors gave with the C code
+The [first example](https://github.com/attractivechaos/kann#a-tour-of-basic-kann-apis) the the original authors gave with the C code
 ```c
 kann_t *ann;
 kad_node_t *t;
