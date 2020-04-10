@@ -309,7 +309,7 @@ train: kann_t data: bit_data_t lr: lr mini_size: mini_size max_epoch: max_epoch 
 >		switchToTraining;
 >		yourself
 >```
->that couple the unrolled recurrent network `(kann_t unroll: bit_data_t ulen)` to both arrays `x` and `y`  because of the message send `#feed_bind:label:arrays:`. We are now free to manipulate those arrays independently as in the message
+>that couple the unrolled recurrent network `(kann_t unroll: bit_data_t ulen)` to both arrays `x` and `y`  because of the message send `#feed_bind:label:arrays:`. We are now free to manipulate those arrays independently as done in the following message
 >```smalltalk
 >index: j data: bit_data_t mini_size: mini_size shuffle: shuf x: x y: y
 >	0 to: bit_data_t ulen - 1 do: [ :k | 
