@@ -21,7 +21,7 @@ We would like to thank
 - Richard Uttner and [Schmidt](http://neu.bauing-schmidt.de/) for the kind support and help.
 - prof [@maggesi](https://github.com/maggesi), prof [Giovanni Maria Marchetti](https://local.disia.unifi.it/gmm/)  and [@abmancini](https://github.com/abmancini) for  scientific support and friendship.
 
-### A glimpse of `kannst`
+## A glimpse of `kannst`
 
 The [first example](https://github.com/attractivechaos/kann#a-tour-of-basic-kann-apis) the the original authors gave with the C code
 ```c
