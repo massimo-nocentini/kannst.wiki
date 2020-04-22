@@ -13,6 +13,7 @@ In the meanwhile, it allows us to learn and practice with Pharo's [uFFI](https:/
   - [Convolutional Neural Networks](https://github.com/massimo-nocentini/kannst/wiki/CNN)
 - [Pharo's uFFI framework](https://github.com/massimo-nocentini/kannst/wiki/uFFI)
 - [Visualizations](https://github.com/massimo-nocentini/kannst/wiki/Visualizations)
+- [Other minimalistic libraries](https://github.com/massimo-nocentini/kannst/wiki/Other-minimalistic-libraries)
 
 ## Acknowledgements 
 
