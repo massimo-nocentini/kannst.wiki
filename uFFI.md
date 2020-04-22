@@ -62,7 +62,7 @@ to populate the external structure with the corresponding fields.
 >		library: Libkann
 >```
 
-> __Observation 2.__ On one hand, the management of double pointers, such as `kad_node_t **v`, might be fix because the addresses are returned by sending the auto-generated message
+> __Observation 2.__ On one hand, the management of double pointers, such as `kad_node_t **v`, might be fixed because the addresses returned by sending the auto-generated message
 >```smalltalk
 >KANN_t>v
 >	"This method was automatically generated"
