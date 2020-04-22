@@ -382,3 +382,60 @@ train: kann_t data: bit_data_t lr: lr mini_size: mini_size max_epoch: max_epoch 
 >					put: 1 asFloat ] ]
 >```
 >and the network object still have a valid reference to them in order to perform the training step.
+
+### Getting an external pointer to an object
+Although the uFFI framework defines the messages
+```smalltalk
+Object>pointer
+	"Answers a pointer to me (see overrides for implementations)"
+	self error: 'You cannot get a pointer to me.'
+
+Integer>pointer 
+	"Floats in Pharo are 64bits (8 bytes) and that correspond directly with a double on C.
+	 So 'default' behaviour will be to address it as a double (float is also available in case is 
+	 needed)"
+	^ self pointerDouble
+
+Float>pointer 
+	^ (ByteArray new: FFIExternalType pointerSize)
+		unsignedLongAt: 1 put: self;
+		yourself
+
+ExternalAddress>pointer
+	^ (ExternalAddress allocate: self size)
+		pointerAt: 1 put: self;
+		yourself
+
+FFIStructure>pointer
+	self getHandle isExternalAddress 
+		ifFalse: [ self error: 'Structures need to be moved to external memory space before passing them as pointers.' ].
+	^ self getHandle pointer
+```
+we introduce the extension message
+```smalltalk
+Object>asExternalAddressOfType: aTypeName with: aBlock
+	^ FFIArray
+		externalNewTypeOf: aTypeName
+		size: 1
+		with: [ :anArray | 
+			anArray at: 1 put: self.
+			aBlock value: anArray getHandle.
+			anArray at: 1 ]
+```
+in order to successfully evaluate
+```smalltalk
+spec minibatch_size
+   asExternalAddressOfType: #int
+   with: [ :intHandle | n_cerr := n_cerr + (ua class_error: intHandle) ]
+```
+where the message
+```smalltalk
+KANN_t>class_error: base
+	^ self
+		ffiCall: #(int kann_class_error #(const KANN_t * self , void * base))
+		library: Libkann
+```
+binds the C function
+```c
+int kann_class_error(const kann_t *ann, int *base);
+```
