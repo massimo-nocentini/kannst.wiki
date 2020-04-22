@@ -54,7 +54,13 @@ to populate the external structure with the corresponding fields.
 >		ffiCall: #(void * kann_apply1 #(KANN_t * self , void * x))
 >		library: Libkann
 >```
->that would produce a floating point error dumped in the stdout otherwise.
+>that would produce a floating point error dumped in the stdout if bound with
+>```smalltalk
+>KANN_t>>apply1: x
+>	^ self
+>		ffiCall: #(void * kann_apply1 #(KANN_t * self , float * x))
+>		library: Libkann
+>```
 
 > __Observation 2.__ On one hand, the management of double pointers, such as `kad_node_t **v`, might be fix because the addresses are returned by sending the auto-generated message
 >```smalltalk
