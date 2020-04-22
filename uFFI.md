@@ -79,7 +79,7 @@ to populate the external structure with the corresponding fields.
 >		ffiCall: #(void * kann_accessor_v #(KANN_t * self))
 >		library: Libkann
 >```
-> On the other hand, the field `int n;` seems to be handled correctly by the corresponding auto-generated field; by the way, the structure `kann_t` declare scalar fields at the beginning and don't mix them with pointer fields, we will compare that arrangement against the structure `kad_node_t` that mixes them.
+> On the other hand, the field `int n;` seems to be handled correctly by the corresponding auto-generated field; by the way, the structure `kann_t` declare scalar fields at the beginning and don't mix them with pointer fields, we will compare that arrangement against the structure `kad_node_t` that mixes them in a later observation.
 
 According to the previous observation, we provide the auxiliary message
 ```smalltalk
