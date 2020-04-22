@@ -39,7 +39,7 @@ KANN_t class>>fieldsDesc
 ```
 that is further sent by
 ```smalltalk
-KAD_node_t rebuildFieldAccessors .
+KANN_t rebuildFieldAccessors .
 ```
 to populate the external structure with the corresponding fields.
 
@@ -165,7 +165,7 @@ FFIStructure subclass: #KAD_node_t
 	package: 'KANN-uFFI'
 ```
 
-On its class side we introduce
+On its class side we introduce the descriptive message
 ```smalltalk
 KAD_node_t>>fieldsDesc 
 ^ #(
@@ -186,6 +186,12 @@ KAD_node_t>>fieldsDesc
 	void	 *pre;   
 )
 ```
+that is further sent by
+```smalltalk
+KAD_node_t rebuildFieldAccessors .
+```
+to populate the external structure with the corresponding fields.
+
 This structure declares a "recursive"  double pointer `kad_node_t **child;` that we translate with the simpler `	void *child;`; in fact, we are interested in maintaining the pointer to thinking of it as an `Array` and not as just one `KAD_node_t` object. The same issue as pointed out in __Observation 2__ presents again here, in fact the auxiliary message
 ```smalltalk
 KAD_node_t>children
