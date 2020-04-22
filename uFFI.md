@@ -424,9 +424,10 @@ Object>asExternalAddressOfType: aTypeName with: aBlock
 ```
 in order to successfully evaluate
 ```smalltalk
-spec minibatch_size
-   asExternalAddressOfType: #int
-   with: [ :intHandle | n_cerr := n_cerr + (ua class_error: intHandle) ]
+ctot := ctot +
+  (spec minibatch_size
+     asExternalAddressOfType: #int
+     with: [ :intHandle | n_cerr := n_cerr + (ua class_error: intHandle) ]).
 ```
 where the message
 ```smalltalk
