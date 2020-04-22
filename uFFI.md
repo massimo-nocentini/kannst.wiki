@@ -1,7 +1,7 @@
 # Pharo's uFFI
 This page collects our experience about the bindings toward the [C `kann` library](https://github.com/massimo-nocentini/kann) and Pharo via its [uFFI](https://github.com/pharo-project/pharo/tree/Pharo9.0/src/UnifiedFFI) framework described in its own [booklet](http://books.pharo.org/booklet-uffi/). It should be read as an unordered sequence of attempts that taken as a whole allows us to use that nice library within a Smalltalk image, that's it.
 
-We record our observations in quote blocks and they are tested running [Pharo 8.0](https://github.com/pharo-project/pharo/tree/Pharo8.0).
+We record our observations, tested running an image with the branch [Pharo 8.0](https://github.com/pharo-project/pharo/tree/Pharo8.0) loaded, in quote blocks to differentiate them from the main text flow.
 
 The target C library provides functions that manipulate two structures, `kann_t` and `kad_node_t` respectively, that we are going to describe. Finally, we show how arrays allocated externally in the C heap can be used successful to call-out a function for step-wise training.
 
