@@ -201,7 +201,7 @@ KAD_node_t>children
 		size: self accessor_n_child.
 	^ children collect: [ :h | self class fromHandle: h ]
 ```
-to work correctly needs the two bindings:
+to work correctly needs the two bindings
 ```smalltalk
 KAD_node_t>accessor_child
 	"operands/child nodes"
@@ -232,7 +232,7 @@ Despite the library provides the API function
 int kann_train_fnn1(kann_t *ann, float lr, int mini_size, int max_epoch, 
                     int max_drop_streak, float frac_val, int n, float **_x, float **_y);
 ```
-that takes care of training the network `ann`, given the train set of features `_x` and targets `_y`, for networks that have a more complex topology -- such as recurrent ones -- sometimes it is necessary to perform each training step manually. The library function that allows us to do so is the following
+that takes care of training the network `ann`, given the train set of features `_x` and targets `_y`, for networks that have a more complex topology (such as recurrent ones) sometimes it is necessary to perform each training step manually. The library function that allows us to do so is the following
 ```c
 void kann_RMSprop(int n, float h0, const float *h, float decay, 
                   const float *g, float *t, float *r);
