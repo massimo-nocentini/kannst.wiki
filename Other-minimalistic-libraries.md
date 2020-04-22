@@ -11,3 +11,6 @@ Portable & header-only: just include tiny_dnn.h and write your model in C++.
 Easy to integrate with real applications: no output to stdout/stderr.
 A constant throughput (simple parallelization model, no garbage collection).
 Works without throwing an exception. _Currently not maintained anymore_.
+
+Although not so minimal, [__Torch__](http://torch.ch/) catches our interest because it has provided the fundamentals on which PyTorch is built and it provides also a nice and robust infrastructure for AI and ML computations. Briefly, 
+>Torch is a scientific computing framework with wide support for machine learning algorithms that puts GPUs first. It is easy to use and efficient, thanks to an easy and fast scripting language, LuaJIT, and an underlying C/CUDA implementation. A summary of core features: a powerful N-dimensional array, lots of routines for indexing, slicing, transposing,..., amazing interface to C, via LuaJIT, linear algebra routines, neural network, and energy-based models, numeric optimization routines and a fast and efficient GPU support.
