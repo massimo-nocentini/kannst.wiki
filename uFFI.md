@@ -226,6 +226,35 @@ respectively. That message allows us to visualize a multi-layer perceptron netwo
 ![](https://github.com/massimo-nocentini/kannst/blob/master/images/mlp-4h_layers.png)
 more of them are reported in the [Visualizations](https://github.com/massimo-nocentini/kannst/wiki/Visualizations) page.
 
+>__Observation 3.__ Also the pointer `kad_node_t *pre;` isn't managed correctly because the handle returned by the auto-generated accessor `KAD_node_t>>#pre` differs from the one returned by the binder `KAD_node_t>>pre`; the latter allows us to code the utility message
+>```smalltalk
+>KAD_node_t>predecessor
+>	| aHandle |
+>	aHandle := self accessor_pre getHandle.
+>	^ aHandle isNull
+>		ifTrue: [ nil ]
+>		ifFalse: [ self class fromHandle: aHandle ]
+>```
+>to catch the current issue in the following test case (discard the details about neural networks at a first reading)
+>```smalltalk
+>testKad_node_t_accessor_pre
+>	| kad_node_t tg |
+>	tg := self tg_data_t_Accelerando.
+>	kad_node_t := self
+>		network: self gruBlock
+>		input: tg n_char
+>		neurons: {160 . 160 . 160}
+>		dropout: 0 asFloat.
+>	kad_node_t
+>		withKANN: [ :kann_t | 
+>			self assert: kann_t dimIn equals: tg n_char.
+>			self
+>				deny:
+>					((kann_t nodes
+>						collect: [ :t | t pre getHandle = t accessor_pre getHandle ])
+>						allSatisfy: [ :shouldBeTrue | shouldBeTrue ]) ]
+>```
+
 ## About `FFIArray`
 Despite the library provides the API function
 ```c
@@ -312,7 +341,7 @@ train: kann_t data: bit_data_t lr: lr mini_size: mini_size max_epoch: max_epoch 
 								{epoch.
 								(cost / tot)}) ] ]
 ```
->__Observation 3.__ The externally allocated arrays in the C heap are correctly managed and we reference them correctly sending the selector `#getHandle` as in the following message
+>__Observation 4.__ The externally allocated arrays in the C heap are correctly managed and we reference them correctly sending the selector `#getHandle` as in the following message
 >```smalltalk
 >unroll: kann_t data: bit_data_t mini_size: mini_size n_threads: n_threads x: x y: y
 >	^ (kann_t unroll: bit_data_t ulen)
