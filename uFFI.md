@@ -24,7 +24,7 @@ FFIStructure subclass: #KANN_t
 	package: 'KANN-uFFI'
 ```
 
-On its class side we introduce
+On its class side we introduce the descriptive message
 
 ```smalltalk
 KANN_t class>>fieldsDesc 
@@ -37,6 +37,12 @@ KANN_t class>>fieldsDesc
 	void *mt;  
 )
 ```
+that is further sent by
+```smalltalk
+KAD_node_t rebuildFieldAccessors .
+```
+to populate the external structure with the corresponding fields.
+
 >__Observation 1.__ Even though `x`, `g` and `c` are pointers to float, in the Smalltalk definition we have to use `void *` as their types otherwise the uFFI framework yields just a single `float` when we send the corresponding messages `KANN_t>>#x`, `KANN_t>>#g` and `KANN_t>>#c`, respectively. That arises from the need to bind the C function
 >```c
 >const float *kann_apply1(kann_t *a, float *x);
