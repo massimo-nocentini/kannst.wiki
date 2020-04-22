@@ -63,7 +63,18 @@ testTrain
                 assert: (stats at: 4)
                     equals: (Array with: 0.5892095999400503 with: 14.465084048640916) ]
 ```
-which relies on (1) the message
+which, on one hand, chooses GRUs among the messages
+```smalltalk
+gruBlock
+	^ [ :t :n_h_neurons | t gru: n_h_neurons flag: self rnn_flag ]
+
+lstmBlock
+	^ [ :t :n_h_neurons | t lstm: n_h_neurons flag: self rnn_flag ]
+
+rnnBlock
+	^ [ :t :n_h_neurons | t rnn: n_h_neurons flag: self rnn_flag ]
+```
+on the other hand, it relies on (1) the message
 ```smalltalk
 network: trainingBlock input: n_char neurons: aCollection dropout: dropout
     | input kad_node_t t1 |
